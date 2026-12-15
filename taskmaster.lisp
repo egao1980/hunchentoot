@@ -335,7 +335,7 @@ implementations."))
           ;; need to bind *ACCEPTOR* so that LOG-MESSAGE* can do its work.
           (let ((*acceptor* (taskmaster-acceptor taskmaster)))
             (ignore-errors
-              (close (make-socket-stream socket *acceptor*) :abort t))
+              (close (make-socket-stream socket *acceptor*)))
             (log-message* *lisp-errors-log-level*
                          "Error while creating worker thread for new incoming connection: ~A" cond)))))
 
@@ -411,7 +411,7 @@ is set up via PROCESS-REQUEST."
         (ignore-errors*
           (finish-output *hunchentoot-stream*))
         (ignore-errors*
-          (close *hunchentoot-stream* :abort t))))))
+          (close *hunchentoot-stream*))))))
 
 (defun client-as-string (socket)
   "A helper function which returns the client's address and port as a

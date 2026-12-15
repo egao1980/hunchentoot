@@ -500,7 +500,7 @@ chunked encoding, but acceptor is configured to not use it.")))))
                  (ignore-errors
                   (finish-output stream))
                  (ignore-errors
-                  (close stream :abort t))))
+                  (close stream))))
           (unless (or (not *hunchentoot-stream*)
                       (eql socket-stream *hunchentoot-stream*))
             (close-stream *hunchentoot-stream*))
