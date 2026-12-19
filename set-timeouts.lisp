@@ -85,5 +85,11 @@ set."
   #+:mezzano
   (let ((connection (mezzano.network.tcp:tcp-stream-connection (usocket:socket usocket))))
     (setf (mezzano.network.tcp:tcp-connection-timeout connection) read-timeout))
-  #-(or :clisp :allegro :openmcl :sbcl :lispworks :cmu :ecl :abcl :clasp :mezzano)
+  #+:miser
+  (when read-timeout
+    (setf (usocket:socket-option usocket :receive-timeout) read-timeout))
+  #+:miser
+  (when write-timeout
+    (setf (usocket:socket-option usocket :send-timeout) write-timeout))
+  #-(or :clisp :allegro :openmcl :sbcl :lispworks :cmu :ecl :abcl :clasp :mezzano :miser)
   (not-implemented 'set-timeouts))
